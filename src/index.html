@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Test</title>
+    <link rel="stylesheet" href="./output.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-gradient-to-br from-gray-900 via-gray-800 to-black min-h-screen flex items-center justify-center"
+  >
+    <div
+      class="welcome w-full max-w-md bg-white/10 backdrop-blur-lg shadow-2xl rounded-2xl p-6 border border-white/20 flex flex-col items-center gap-6"
+    >
+      <h1
+        class="text-4xl font-bold text-white tracking-wide text-center font-[Exo 2]"
+      >
+        🎯 Key Strike 🎯
+      </h1>
+      <span
+        class="mainTimer text-3xl font-semibold font-[Orbitron] text-red-500 animate-pulse"
+        >10 Sec</span
+      >
+      <p
+        class="typers bg-white/20 px-10 py-3 rounded-md text-xl text-white font-semibold"
+      >
+        Mango
+      </p>
+
+      <!-- Input -->
+      <input
+        class="w-full px-4 py-3 rounded-lg border border-white/20 bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-1 focus:ring-cyan-400 focus:bg-white/30 transition"
+        type="text"
+        placeholder="Type Here..."
+        readonly
+      />
+
+      <div class="flex flex-col items-center gap-3 text-white">
+        <div class="flex gap-10 font-medium text-lg">
+          <p class="valuableTime">Valuable Time : 0</p>
+          <p class="score">Your Score : 0</p>
+        </div>
+        <p class="error font-semibold text-lg text-red-400">Error : 0</p>
+      </div>
+
+      <div class="flex gap-10">
+        <button
+          class="btn mt-4 px-4 py-3 rounded-md bg-gradient-to-r from-blue-500 to-purple-500 text-white text-lg font-semibold shadow-md transition-transform duration-300 hover:scale-105"
+        >
+          Start Test
+        </button>
+        <button
+          class="stopBtn mt-4 px-4 py-3 rounded-md bg-gradient-to-r from-red-500 to-red-700 text-white text-lg font-semibold shadow-md transition-transform duration-300 hover:scale-105"
+        >
+          Stop Test
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const typers = ["Apple", "Cheese", "Mango", "Movie", "Pizza"];
+      let index = 0;
+      let type = document.querySelector(".typers");
+      let vTime = document.querySelector(".valuableTime");
+      let input = document.querySelector("input");
+      let score = document.querySelector(".score");
+      let error = document.querySelector(".error");
+      let mainTimer = document.querySelector(".mainTimer");
+      let mainTime = 10;
+      let scores = 0;
+      let time = 5;
+      let errorCount = 0;
+      let timerInterval;
+
+      type.innerText = typers[index];
+
+      function showResult(message) {
+        clearInterval(timerInterval);
+        document.querySelector(".welcome").innerHTML = `
+      <div class="text-center text-white space-y-4">
+      <h1 class="text-4xl font-bold">${message}</h1>
+      <p class="text-lg">You have completed the typing test.</p>
+      <p class="text-2xl font-semibold text-green-400">Your Score: ${scores}</p>
+      <button onclick = 'refresh()' class="reloadBtn mt-4 px-4 py-3 rounded-md bg-gradient-to-r from-green-500 to-blue-500 text-white text-lg font-semibold shadow-md hover:scale-105 transition">
+        Restart Test
+      </button>
+    </div>
+  `;
+      }
+
+      function nextWord() {
+        index++;
+        if (index >= typers.length) index = 0;
+        type.innerText = typers[index];
+        time = 5;
+        vTime.innerText = `Valuable Time : ${time}`;
+        input.value = "";
+      }
+
+      function startTimer() {
+        timerInterval = setInterval(() => {
+          time--;
+          mainTime--;
+          mainTimer.innerText = `${mainTime} Sec`;
+
+          vTime.innerText = `Valuable Time : ${time}`;
+          if (time <= 0) nextWord();
+          if (mainTime <= 0) showResult("Time's Up!");
+        }, 1000);
+      }
+
+      input.addEventListener("input", (e) => {
+        let typed = e.target.value;
+
+        if (typed === typers[index]) {
+          scores++;
+          score.innerText = `Your Score : ${scores}`;
+          if (scores == typers.length) {
+            showResult("🎉 Congratulations! 🎉");
+          }
+
+          nextWord();
+        }
+      });
+
+      document.querySelector(".btn").addEventListener("click", () => {
+        let result = confirm("Are You Sure You are Ready ?");
+        if (result) {
+          input.removeAttribute("readonly");
+          input.focus();
+          startTimer();
+        } else {
+          alert("Game Cancelled");
+        }
+      });
+
+      document.querySelector(".stopBtn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+      });
+
+      function refresh() {
+        // let refresh = document.querySelector(".reloadBtn");
+        window.location.reload();
+      }
+    </script>
+  </body>
+</html>

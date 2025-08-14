@@ -134,6 +134,9 @@
           }
 
           nextWord();
+        } else {
+          errorCount++;
+          error.innerText = `Error Count : ${errorCount}`;
         }
       });
 
